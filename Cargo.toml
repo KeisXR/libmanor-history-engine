@@ -1,0 +1,64 @@
+[package]
+name = "libmanor-history"
+version = "0.1.0"
+edition = "2021"
+description = "Independent B+ local history store prototype for LibManor"
+license = "MPL-2.0"
+publish = false
+
+[features]
+default = []
+test-hooks = []
+
+[lib]
+name = "libmanor_history"
+path = "src/lib.rs"
+
+[[bin]]
+name = "crash_worker"
+path = "src/bin/crash_worker.rs"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "cases"
+path = "tests/cases.rs"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "extra"
+path = "tests/extra.rs"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "review_r1_r5"
+path = "tests/review_r1_r5.rs"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "review_r6_r7"
+path = "tests/review_r6_r7.rs"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "review_followup"
+path = "tests/review_followup.rs"
+required-features = ["test-hooks"]
+
+[dependencies]
+fs2 = "0.4"
+getrandom = "0.3"
+hex = "0.4"
+rusqlite = { version = "0.40", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+unicode-normalization = "0.1.26"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem", "Win32_System_IO"] }
+
+[dev-dependencies]
+hex = "0.4"
+rusqlite = { version = "0.40", features = ["bundled"] }
+sha2 = "0.10"
+tempfile = "3"

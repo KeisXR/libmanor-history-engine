@@ -1,0 +1,8 @@
+libmanor-history ec7f2ee72661d3824f7c7b9cfcc63d81653816a9
+MPL-2.0 (see LICENSE)
+
+Build the library with stable Rust on Windows x64 (MSVC).
+Run cargo build --locked --lib from this directory.
+Tests require Git. Run cargo test --locked --lib.
+This source package contains the engine only. The desktop integration
+and the Git runtime sources are separate release components.
